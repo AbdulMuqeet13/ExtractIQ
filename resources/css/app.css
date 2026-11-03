@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+/*
+ * White-label palette. The root view and useBrandTheme() set --brand-primary
+ * from the branding settings; every shade is derived from it so a single hex
+ * value re-skins the whole UI.
+ */
+@theme inline {
+    --color-primary: var(--brand-primary, #4f46e5);
+    --color-primary-foreground: var(--brand-primary-foreground, #ffffff);
+    --color-primary-50: color-mix(
+        in oklab,
+        var(--brand-primary, #4f46e5) 6%,
+        white
+    );
+    --color-primary-100: color-mix(
+        in oklab,
+        var(--brand-primary, #4f46e5) 12%,
+        white
+    );
+    --color-primary-200: color-mix(
+        in oklab,
+        var(--brand-primary, #4f46e5) 25%,
+        white
+    );
+    --color-primary-300: color-mix(
+        in oklab,
+        var(--brand-primary, #4f46e5) 45%,
+        white
+    );
+    --color-primary-700: color-mix(
+        in oklab,
+        var(--brand-primary, #4f46e5) 82%,
+        black
+    );
+    --color-primary-800: color-mix(
+        in oklab,
+        var(--brand-primary, #4f46e5) 65%,
+        black
+    );
+}
+
+@layer base {
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+}
